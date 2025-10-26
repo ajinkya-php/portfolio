@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajinkya Nitin Kolhe - Cybersecurity Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.6s ease-out; }
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        html { scroll-behavior: smooth; }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white min-h-screen">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-slate-900/95 backdrop-blur-sm z-50 border-b border-blue-500/20">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+                <span class="font-bold text-xl">AK</span>
+            </div>
+            <div class="hidden md:flex gap-6">
+                <a href="#about" class="text-sm hover:text-blue-400 transition-colors">About</a>
+                <a href="#experience" class="text-sm hover:text-blue-400 transition-colors">Experience</a>
+                <a href="#education" class="text-sm hover:text-blue-400 transition-colors">Education</a>
+                <a href="#skills" class="text-sm hover:text-blue-400 transition-colors">Skills</a>
+                <a href="#projects" class="text-sm hover:text-blue-400 transition-colors">Projects</a>
+                <a href="#certifications" class="text-sm hover:text-blue-400 transition-colors">Certifications</a>
+            </div>
+            <button onclick="downloadResume()" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg text-sm transition-colors flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                Download Resume
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 fade-in">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="inline-block p-4 bg-blue-500/10 rounded-full mb-4">
+                <svg class="w-16 h-16 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold gradient-text mb-4">
+                Ajinkya Nitin Kolhe
+            </h1>
+            <p class="text-2xl text-blue-300 mb-2">M.Sc Cybersecurity</p>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-6">
+                Privacy & Compliance Specialist | Digital Forensics | Threat Hunter
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-4">
+                <a href="mailto:kolheajinkya721@gmail.com" class="flex items-center gap-2 px-4 py-2 bg-blue-500/20 rounded-lg hover:bg-blue-500/30 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    Email
+                </a>
+                <a href="https://linkedin.com/in/-ajinkyakolhe" target="_blank" class="flex items-center gap-2 px-4 py-2 bg-blue-500/20 rounded-lg hover:bg-blue-500/30 transition-colors">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                    LinkedIn
+                </a>
+                <div class="flex items-center gap-2 px-4 py-2 bg-slate-800/50 rounded-lg">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    7757826993
+                </div>
+                <div class="flex items-center gap-2 px-4 py-2 bg-slate-800/50 rounded-lg">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    Wardha, Maharashtra
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 px-4 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+                Profile Highlights
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-3">Privacy & Compliance</h3>
+                    <p class="text-gray-300">Hands-on exposure to risk assessment, compliance documentation, and privacy governance with knowledge of ISO 27001, ISO 27701, NIST Privacy Framework, SEBI, and CSCRF.</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-3">Data Protection</h3>
+                    <p class="text-gray-300">Theoretical understanding of DPDPA, GDPR, and CCPA, supporting privacy audits, policy drafting, and RoPA/DPIA activities.</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-3">Risk Assessment</h3>
+                    <p class="text-gray-300">Skilled in conducting risk and data protection impact assessments with comprehensive audit documentation.</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-3">Collaboration</h3>
+                    <p class="text-gray-300">Cross-functional collaboration experience with IT and Legal teams, certified in Google Cybersecurity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                Professional Experience
+            </h2>
+            <div class="space-y-6">
+                <div class="bg-slate-800/50 p-6 rounded-lg border-l-4 border-blue-400">
+                    <div class="flex justify-between items-start mb-3 flex-wrap gap-2">
+                        <div>
+                            <h3 class="text-xl font-semibold text-blue-400">Cybersecurity and Digital Forensics Intern</h3>
+                            <p class="text-gray-400">Cyber Cell Wardha, Maharashtra</p>
+                        </div>
+                        <span class="text-sm text-gray-400">06/2025 – 07/2025</span>
+                    </div>
+                    <p class="text-gray-300">Conducted malware analysis and supported cybercrime investigations using forensic tools and NCCRP workflows.</p>
+                    <span class="inline-block mt-3 px-3 py-1 bg-blue-500/20 text-blue-400 text-sm rounded">On-site</span>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border-l-4 border-cyan-400">
+                    <div class="flex justify-between items-start mb-3 flex-wrap gap-2">
+                        <div>
+                            <h3 class="text-xl font-semibold text-cyan-400">Cyber Security Intern</h3>
+                            <p class="text-gray-400">ShadowFox Security</p>
+                        </div>
+                        <span class="text-sm text-gray-400">05/2025 – 06/2025</span>
+                    </div>
+                    <p class="text-gray-300">Executed penetration testing tasks and documented a full vulnerability assessment on testphp.vulnweb.com.</p>
+                    <span class="inline-block mt-3 px-3 py-1 bg-cyan-500/20 text-cyan-400 text-sm rounded">Remote</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-16 px-4 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                    <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path>
+                </svg>
+                Education
+            </h2>
+            <div class="space-y-6">
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <div class="flex justify-between items-start flex-wrap gap-2">
+                        <div>
+                            <h3 class="text-xl font-semibold text-blue-400">M.Sc Cybersecurity</h3>
+                            <p class="text-gray-400">Amity University Rajasthan, Jaipur</p>
+                            <p class="text-gray-300 mt-2">CGPA: 8.1</p>
+                        </div>
+                        <span class="text-gray-400">2026</span>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <div class="flex justify-between items-start flex-wrap gap-2">
+                        <div>
+                            <h3 class="text-xl font-semibold text-blue-400">B.Sc Forensic Science</h3>
+                            <p class="text-gray-400">Government Institute of Forensic Science, Maharashtra</p>
+                            <p class="text-gray-300 mt-2">Percentage: 67.58</p>
+                        </div>
+                        <span class="text-gray-400">2024</span>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <div class="flex justify-between items-start flex-wrap gap-2">
+                        <div>
+                            <h3 class="text-xl font-semibold text-blue-400">Senior Secondary (Class 12)</h3>
+                            <p class="text-gray-400">Gandhi City Junior College, Wardha</p>
+                            <p class="text-gray-300 mt-2">Percentage: 94.5</p>
+                        </div>
+                        <span class="text-gray-400">2021</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                </svg>
+                Skills & Expertise
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-4">Privacy & Compliance</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded text-sm">GDPR</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded text-sm">DPDPA</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded text-sm">CCPA</span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded text-sm">Privacy Impact Assessment</span>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-4">Digital Forensics & Incident Response</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded text-sm">Cellibrite UFED</span>
+                        <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded text-sm">Solo-4</span>
+                        <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded text-sm">Autopsy</span>
+                        <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded text-sm">FTK Imager</span>
+                        <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded text-sm">Network Traffic Analysis</span>
+                        <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded text-sm">Malware Analysis</span>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-4">Security Domains</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded text-sm">Privacy by Design</span>
+                        <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded text-sm">STRIDE/DREAD</span>
+                        <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded text-sm">Incident Response</span>
+                        <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded text-sm">Vulnerability Assessment</span>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-4">Threat Hunting & Attack Mapping</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-red-500/20 text-red-300 rounded text-sm">MITRE ATT&CK</span>
+                        <span class="px-3 py-1 bg-red-500/20 text-red-300 rounded text-sm">Static Analysis</span>
+                        <span class="px-3 py-1 bg-red-500/20 text-red-300 rounded text-sm">Dynamic Analysis</span>
+                        <span class="px-3 py-1 bg-red-500/20 text-red-300 rounded text-sm">Anomaly Detection</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                <h3 class="text-xl font-semibold text-blue-400 mb-4">Soft Skills</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded text-sm">Leadership & Teamwork</span>
+                    <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded text-sm">Communication</span>
+                    <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded text-sm">Persuasion & Negotiation</span>
+                    <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded text-sm">Adaptable</span>
+                    <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded text-sm">Quick Learner</span>
+                    <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded text-sm">Analytical Thinking</span>
+                    <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded text-sm">Problem Solving</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 px-4 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                Projects
+            </h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20 hover:border-blue-400 transition-colors">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-2">AI-Powered Threat Hunting</h3>
+                    <p class="text-sm text-gray-400 mb-3">07/2025 – 10/2025</p>
+                    <p class="text-gray-300">Developed an AI tool that converts threat reports into actionable SIEM hunting queries.</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-cyan-500/20 hover:border-cyan-400 transition-colors">
+                    <h3 class="text-xl font-semibold text-cyan-400 mb-2">Malware Analysis with ML</h3>
+                    <p class="text-sm text-gray-400 mb-3">01/2025 – 05/2025</p>
+                    <p class="text-gray-300">Trained an ML model to classify Windows PE files as Malicious or Benign using PE header features.</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-purple-500/20 hover:border-purple-400 transition-colors">
+                    <h3 class="text-xl font-semibold text-purple-400 mb-2">Facial Recognition with 2FA</h3>
+                    <p class="text-sm text-gray-400 mb-3">03/2025 – 04/2025</p>
+                    <p class="text-gray-300">Built a face recognition login system with integrated email-based OTP for two-factor authentication.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-16 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                </svg>
+                Certifications
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20 hover:border-blue-400 transition-colors">
+                    <h3 class="text-lg font-semibold text-blue-400 mb-2">ISO/IEC 27001:2022 Lead Auditor</h3>
+                    <p class="text-gray-400">Mastermind Assurance</p>
+                    <p class="text-sm text-gray-500 mt-2">Oct 2025</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20 hover:border-blue-400 transition-colors">
+                    <h3 class="text-lg font-semibold text-blue-400 mb-2">ISO/IEC 42001:2023 Lead Auditor</h3>
+                    <p class="text-gray-400">Mastermind Assurance</p>
+                    <p class="text-sm text-gray-500 mt-2">Oct 2025</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20 hover:border-blue-400 transition-colors">
+                    <h3 class="text-lg font-semibold text-blue-400 mb-2">Google Cybersecurity Professional Certificate</h3>
+                    <p class="text-gray-400">Coursera</p>
+                    <p class="text-sm text-gray-500 mt-2">July 2025</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20 hover:border-blue-400 transition-colors">
+                    <h3 class="text-lg font-semibold text-blue-400 mb-2">Cybersecurity Analyst (C3SA)</h3>
+                    <p class="text-gray-400">Cyberwarfare Labs</p>
+                    <p class="text-sm text-gray-500 mt-2">April 2025</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20 hover:border-blue-400 transition-colors">
+                    <h3 class="text-lg font-semibold text-blue-400 mb-2">Security Awareness & Data Privacy Training</h3>
+                    <p class="text-gray-400">Udemy</p>
+                    <p class="text-sm text-gray-500 mt-2">Feb 2025</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20 hover:border-blue-400 transition-colors">
+                    <h3 class="text-lg font-semibold text-blue-400 mb-2">Cyber Security Essentials</h3>
+                    <p class="text-gray-400">Udemy</p>
+                    <p class="text-sm text-gray-500 mt-2">Feb 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-16 px-4 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                Achievements & Activities
+            </h2>
+            <div class="space-y-6">
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-2">Finance & Corporate Affairs Head</h3>
+                    <p class="text-gray-400">E-Cell, Amity Innovation Incubator</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-2">Quick Heal Foundation - Cyber Warrior</h3>
+                    <p class="text-gray-300">Conducted campaigns on privacy awareness and digital safety</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-lg border border-blue-500/20">
+                    <h3 class="text-xl font-semibold text-blue-400 mb-3">Conferences & Workshops</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>• International Convention on Green Environment, Technology & Entrepreneurship (Aug 2025)</li>
+                        <li>• WHACK HACKTHON - Amity University Rajasthan (Nov 2024)</li>
+                        <li>• Red Team Vs Blue Team - Cyberwarfare Labs (Oct 2024)</li>
+                        <li>• National Conference on Forensic Chemistry, Technical Head (Mar 2024)</li>
+                        <li>• National Conference on Crime Scene Investigation (Mar 2024)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Download Section -->
+    <section id="resume" class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-gradient-to-r from-blue-500/20 to-cyan-500/20 p-8 rounded-lg border border-blue-500/30 text-center">
+                <svg class="w-16 h-16 text-blue-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <h2 class="text-3xl font-bold mb-4">Download My Resume</h2>
+                <p class="text-gray-300 mb-6">Get a comprehensive overview of my experience, skills, and qualifications</p>
+                <button onclick="downloadResume()" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 rounded-lg font-semibold transition-colors inline-flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Download Resume (PDF)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-blue-500/20">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-400">© 2025 Ajinkya Nitin Kolhe. Built with passion for cybersecurity.</p>
+            <div class="flex justify-center gap-4 mt-4">
+                <a href="mailto:kolheajinkya721@gmail.com" class="text-blue-400 hover:text-blue-300 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </a>
+                <a href="https://linkedin.com/in/-ajinkyakolhe" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Download Modal -->
+    <div id="downloadModal" class="modal">
+        <div class="bg-slate-800 p-8 rounded-lg max-w-md mx-4 border border-blue-500/30">
+            <h3 class="text-2xl font-bold text-blue-400 mb-4">Resume Download</h3>
+            <p class="text-gray-300 mb-6">To download the resume, please place your PDF file named "Ajinkya_Kolhe_Resume.pdf" in the same directory as this HTML file.</p>
+            <div class="flex gap-4">
+                <button onclick="closeModal()" class="flex-1 px-4 py-2 bg-gray-600 hover:bg-gray-700 rounded-lg transition-colors">
+                    Close
+                </button>
+                <a href="./Ajinkya_Kolhe_Resume.pdf" download class="flex-1 px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded-lg transition-colors text-center">
+                    Try Download
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function downloadResume() {
+            // Attempt to download the resume file
+            const link = document.createElement('a');
+            link.href = './Ajinkya_Kolhe_Resume.pdf';
+            link.download = 'Ajinkya_Kolhe_Resume.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show modal with instructions
+            setTimeout(() => {
+                document.getElementById('downloadModal').classList.add('active');
+            }, 500);
+        }
+
+        function closeModal() {
+            document.getElementById('downloadModal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('downloadModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
